@@ -1,0 +1,44 @@
+[project]
+authors = [{name = "ehsan", email = "muhammadehsanijaz@gmail.com"}]
+dependencies = ["litestar[standard]~=2.16.0", "langchain-community", "langchain", "langchain-openai", "chromadb", "beautifulsoup4"] 
+name = "resume_chatbot"
+requires-python = ">= 3.12"
+version = "0.1.0"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+[tool.pixi.pypi-dependencies]
+streamlit-authenticator = "*"
+resume_chatbot = { path = ".", editable = true }
+
+[tool.pixi.dependencies]
+# pandas = "~=2.3.0"
+# openpyxl = "~=3.1.5"
+# joblib = "~=1.5.2"
+# fastparquet = "*"
+# streamlit= "~=1.46.0"
+# xlsxwriter = ">=3.2.5,<4"
+# pydantic  = "~=2.11.7"
+# sqlalchemy = "~=2.0.43"
+# pymysql = "~=1.1.2"
+
+[tool.pixi.feature.dev.dependencies]
+jupyterlab = "~=4.4.3"
+ruff = "~=0.12.0"
+mypy = "~=1.16.0"
+pytest = "~=8.4.0"
+
+[tool.pixi.feature.dev.tasks]
+main = "python $PIXI_PROJECT_ROOT/app/resume_chatbot/main.py"
+
+# Environment definitions
+[tool.pixi.environments]
+default = {features = [], solve-group = "default"}
+dev = {features = ["dev"], solve-group = "default"}
+
