@@ -1,40 +1,31 @@
 import os
 
 from langchain_community.document_loaders import WebBaseLoader
-
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
 from langchain_community.vectorstores import Chroma
-
-from langchain_openai import (
-    OpenAIEmbeddings,
-    ChatOpenAI,
-)
-
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_classic.chains import create_retrieval_chain
-
-
-
-from langchain_classic.chains.combine_documents import (
-    create_stuff_documents_chain,
-)
-
+from langchain_classic.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate
 
 from app.config import *
 from dotenv import load_dotenv
+from langchain_community.document_loaders import PyPDFLoader
+from app.constant import PDF_PATH
 
 # /media/ehsan/Data/Ehsan/projects/resume_project/config.env
 print(DEFAULT_ENV_VARS_PATH)
 
 load_dotenv(DEFAULT_ENV_VARS_PATH)
 
-RESUME_URL = "https://muhammadehsanijaz.github.io"
+# RESUME_URL = "https://ehsanijaz.github.io/muhammadehsanijaz.github.io/"
+# print("Loading documents...")
+# loader = WebBaseLoader(RESUME_URL)
 
+print("Loading resume from local data folder...")
 
-print("Loading documents...")
+loader = PyPDFLoader(PDF_PATH)
 
-loader = WebBaseLoader(RESUME_URL)
 
 docs = loader.load()
 
@@ -48,7 +39,6 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 chunks = text_splitter.split_documents(docs)
 
-print(f"Chunks : {chunks}")
 
 
 print("Creating embeddings...")

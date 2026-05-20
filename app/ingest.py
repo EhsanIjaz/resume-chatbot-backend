@@ -9,7 +9,7 @@ from loaders import load_resume, load_website
 
 resume_docs = load_resume("data/resume.pdf")
 
-web_docs = load_website("https://yourname.github.io")
+web_docs = load_website("https://ehsanijaz.github.io/muhammadehsanijaz.github.io/")
 
 docs = resume_docs + web_docs
 

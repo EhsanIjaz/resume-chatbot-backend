@@ -27,6 +27,8 @@ resume_chatbot = { path = ".", editable = true }
 # pydantic  = "~=2.11.7"
 # sqlalchemy = "~=2.0.43"
 # pymysql = "~=1.1.2"
+pypdf = "~=6.11.0"
+
 
 [tool.pixi.feature.dev.dependencies]
 jupyterlab = "~=4.4.3"
